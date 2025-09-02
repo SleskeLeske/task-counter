@@ -1,0 +1,39 @@
+<?php
+
+namespace App\View\Components\{{ TEMPLATE_NAMESPACE }};
+
+use Closure;
+use Illuminate\Contracts\View\View;
+use Illuminate\View\Component;
+use App\Models\ComponentVariant;
+
+class {{ COMPONENT_NAME }} extends Component
+{
+    
+    public $data;
+    public null|ComponentVariant $variant;
+    
+     public function __construct($data, $modelComponent)
+    {
+        /* Fetch variables and fields from $data['your_variable'] */
+
+        /* Set filename and theme attributes*/
+        $this->theme = $data['theme'] ? Theme::find($data['theme']) : null;
+
+        if (isset($data['variant'])) {
+            $this->variant = ComponentVariant::find($data['variant']);
+        }
+
+        $this->data = $data;
+    }
+
+    public function render(): View|Closure|string
+    {
+        /*Return and resolve variant filename*/
+        if ($this->variant) {
+            return view('components.{{ COMPONENT_TEMPLATE }}.' . $this->variant->file_name);
+        }
+        
+        return view('components.{{ COMPONENT_TEMPLATE }}.' . '{{COMPONENT_FILENAME}}');
+    }
+}
